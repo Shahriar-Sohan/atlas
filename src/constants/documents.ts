@@ -1,10 +1,11 @@
 import type { DocumentCardProps } from "@/components/wallet/document-card";
 
-type WalletDocument = DocumentCardProps & {id: string}
+export type WalletDocument = DocumentCardProps & {id: string}
 
 export const documents: WalletDocument[] = [
     {
         id: "1",
+        type: "driving_licence",
         title: "Driving licence",
         subtitle: "PORTUGAL · CATEGORY B",
         holder: "Alex Morgan",
@@ -13,6 +14,7 @@ export const documents: WalletDocument[] = [
     },
     {
         id: "2",
+        type: "residence_permit",
         title: "Residence permit",
         subtitle: "PORTUGAL · TEMPORARY",
         holder: "Alex Morgan",

@@ -1,20 +1,22 @@
 import { Feather } from "@expo/vector-icons";
-import { Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
 export type DocumentCardProps = {
+  type: string;
   title: string;
   subtitle: string;
   holder: string;
   color: string;
   icon: keyof typeof Feather.glyphMap;
+  onPress?: () => void;
 }
 
 
 
 
-export default function DocumentCard({title,subtitle,holder,color,icon}:DocumentCardProps) {
+export default function DocumentCard({title,subtitle,holder,color,icon,onPress}:DocumentCardProps) {
   return (
-    <View className="h-[166px] rounded-[17px] p-4" style={{backgroundColor: color}}>
+    <Pressable onPress={onPress} className="h-[166px] rounded-[17px] p-4" style={{backgroundColor: color}}>
 
       <View className="flex-row items-center justify-between">
 
@@ -32,6 +34,6 @@ export default function DocumentCard({title,subtitle,holder,color,icon}:Document
 
       </View>
 
-    </View>
+    </Pressable>
   );
 }
